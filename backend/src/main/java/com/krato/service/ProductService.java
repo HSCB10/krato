@@ -17,7 +17,7 @@ public class ProductService {
     private final CategoryRepository categoryRepository;
 
     public List<Product> getAll() {
-        return productRepository.findByActiveTrue();
+        return productRepository.findAll();
     }
 
     public Product getById(Long id) {
@@ -72,7 +72,6 @@ public class ProductService {
 
     public void delete(Long id) {
         Product product = getById(id);
-        product.setActive(false);
-        productRepository.save(product);
+        productRepository.delete(product);
     }
 }
